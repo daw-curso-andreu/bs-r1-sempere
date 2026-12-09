@@ -3,7 +3,7 @@ import avatar from '../assets/avatar.svg'
 const profile = {
   name: 'Andreu Sempere',
   role: 'Desarrollador web junior',
-  phrase: 'Convierto ideas en interfaces claras, rápidas y accesibles.',
+  phrase: 'Me gusta crear aplicaciones y websites que sean funcionales y atractivas.',
 }
 
 function Hero() {
