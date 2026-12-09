@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react'
+
 const links = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#sobre-mi', label: 'Sobre mí' },
@@ -7,6 +9,15 @@ const links = [
 ]
 
 function Navbar() {
+  const [theme, setTheme] = useState('light')
+
+  // Bootstrap 5.3 cambia de tema leyendo data-bs-theme en <html>
+  useEffect(() => {
+    document.documentElement.setAttribute('data-bs-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light')
+
   return (
     <header>
       <nav className="navbar navbar-expand-lg bg-body-tertiary fixed-top shadow-sm">
@@ -34,6 +45,16 @@ function Navbar() {
                   </a>
                 </li>
               ))}
+              <li className="nav-item">
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary btn-sm ms-lg-2"
+                  onClick={toggleTheme}
+                  aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
+                >
+                  <i className={`bi ${theme === 'light' ? 'bi-moon-stars-fill' : 'bi-sun-fill'}`}></i>
+                </button>
+              </li>
             </ul>
           </div>
         </div>
