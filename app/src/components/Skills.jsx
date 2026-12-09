@@ -2,8 +2,8 @@ const skills = [
   { name: 'HTML', level: 90, color: 'danger' },
   { name: 'CSS', level: 80, color: 'primary' },
   { name: 'JavaScript', level: 70, color: 'warning' },
-  { name: 'React', level: 60, color: 'info' },
-  { name: 'Git', level: 65, color: 'success' },
+  { name: 'React', level: 45, color: 'info' },
+  { name: 'Git', level: 100, color: 'success' },
 ]
 
 function Skills() {
